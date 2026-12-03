@@ -1,4 +1,4 @@
-# Next (unreleased)
+# 0.58.0 (December 3, 2026)
 
 ## Enhancements
 
@@ -16,10 +16,15 @@
 - feat(d/group): add honeycombio_group data source (#962)
 - feat(d/group_grants): add honeycombio_group_grants data source, for Datasets and Environments (#961, #967)
 - docs: add the access control guide, a complete example with a Group, its members, Dataset and Environment restrictions, and grants (#971)
+- docs: say Groups and restrictions need an Enterprise plan (#968)
 
 ## Bugfixes
 
 - fix(r/dataset): limit `description` to 1023 characters, the most the API stores, so a longer description fails at plan instead of at apply (#953, #970)
+
+## Housekeeping
+
+- maint(deps): bump github.com/hashicorp/terraform-plugin-sdk/v2 from 2.40.1 to 2.41.1 (#963)
 
 # 0.57.0 (November 13, 2026)
 
