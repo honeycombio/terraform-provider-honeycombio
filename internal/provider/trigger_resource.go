@@ -735,6 +735,14 @@ func (r *triggerResource) ValidateConfig(ctx context.Context, req resource.Valid
 
 	// ensure baseline_details conditions are met
 	if !data.BaselineDetails.IsNull() && !data.BaselineDetails.IsUnknown() {
+		if !data.Frequency.IsNull() && !data.Frequency.IsUnknown() && data.Frequency.ValueInt64() < 900 {
+			resp.Diagnostics.AddAttributeError(
+				path.Root("frequency"),
+				"Trigger validation error",
+				"Baseline Triggers require a frequency of at least 900 seconds (15 minutes).",
+			)
+		}
+
 		threshold := expandTriggerThreshold(ctx, data.Threshold, &resp.Diagnostics)
 		if resp.Diagnostics.HasError() {
 			return
