@@ -20,6 +20,7 @@
 
 ## Bugfixes
 
+- fix(r/derived_column, d/query_specification): allow `SAMPLE_RATE()` in calculated field expressions (#PR)
 - fix(r/dataset): limit `description` to 1023 characters, the most the API stores, so a longer description fails at plan instead of at apply (#953, #970)
 
 ## Housekeeping
