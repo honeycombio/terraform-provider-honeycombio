@@ -143,8 +143,8 @@ github.com/hashicorp/terraform-svchost v0.2.1 h1:ubvrTFw3Q7CsoEaX7V06PtCTKG3wu7G
 github.com/hashicorp/terraform-svchost v0.2.1/go.mod h1:zDMheBLvNzu7Q6o9TBvPqiZToJcSuCLXjAXxBslSky4=
 github.com/hashicorp/yamux v0.1.2 h1:XtB8kyFOyHXYVFnwT5C3+Bdo8gArse7j2AQ0DA0Uey8=
 github.com/hashicorp/yamux v0.1.2/go.mod h1:C+zze2n6e/7wshOZep2A70/aQU6QBRWJO/G6FT1wIns=
-github.com/honeycombio/honeycomb-derived-column-validator v0.2.1-0.20261203025432-8ddb77655ce3 h1:ufR6rAJT1G/8nbwt7+7tfKC81M6MYpWU5DzUpegisus=
-github.com/honeycombio/honeycomb-derived-column-validator v0.2.1-0.20261203025432-8ddb77655ce3/go.mod h1:HcOfP9e3riQs0XHFDdEGIQjMmKsX7Tynbio5AGcL3uo=
+github.com/honeycombio/honeycomb-derived-column-validator v0.2.1 h1:VIBoUeQuHkhet3vWPQ2HnGZX0Dno9Cxzj+pO8uv1V9g=
+github.com/honeycombio/honeycomb-derived-column-validator v0.2.1/go.mod h1:HcOfP9e3riQs0XHFDdEGIQjMmKsX7Tynbio5AGcL3uo=
 github.com/huandu/xstrings v1.3.3 h1:/Gcsuc1x8JVbJ9/rlye4xZnVAbEkGauT8lbebqcQws4=
 github.com/huandu/xstrings v1.3.3/go.mod h1:y5/lhBue+AyNmUVz9RLU9xbLR0o4KIIExikq4ovT0aE=
 github.com/imdario/mergo v0.3.11/go.mod h1:jmQim1M+e3UYxmgPu/WyfjB3N3VflVyUjjjwH0dnCYA=
