@@ -3,6 +3,8 @@
 Gives a Group access to one restricted Dataset, or to every Dataset in an Environment.
 The members of the Group can read the Datasets that the grant names.
 
+-> This feature is available as part of the [Honeycomb Enterprise plan](https://www.honeycomb.io/pricing/).
+
 -> This resource requires the provider be configured with a Management Key with `groups:write` in the configured scopes.
   A grant with `environment_id` also needs `environments:read`.
 
@@ -11,12 +13,12 @@ The Group has access while this resource exists.
 * Set exactly one of `dataset_id` and `environment_id`.
 * Creating this resource fails for a grant that already exists. Import the grant instead.
 * If the grant is revoked outside Terraform, the next apply grants it again.
-* This resource manages only its own grant. Grants made outside Terraform stay.
-* Do not use this resource on a Group that `honeycombio_group_grants` manages. That resource revokes every Dataset grant that it does not list.
+* Do not use this resource on a Group that `honeycombio_group_grants` manages. That resource revokes every grant that it does not list.
 
 ## Dataset grants
 
 The Dataset must be restricted. A grant on a Dataset that is not restricted fails.
+A Dataset in a restricted Environment cannot be granted, and the apply fails. Grant the Environment instead.
 
 Set `dataset_id` from the `honeycombio_dataset_restriction` resource, as the example shows.
 Terraform then restricts the Dataset before it grants it, and revokes the grant before it removes the restriction.
@@ -30,9 +32,23 @@ An Environment grant gives the Group access to every Dataset in the Environment,
 The Environment does not have to be restricted. In an Environment that is not restricted, the grant gives access to its restricted Datasets.
 The grant stays when the Environment is restricted or unrestricted. When the Environment is deleted, the API deletes the grant.
 
-To restrict an Environment and keep the Group's access, grant the Group access first. Then restrict the Environment.
+To restrict an Environment and keep the Group's access, grant the Group access first. Then restrict the Environment with `honeycombio_environment_restriction`.
+
+## Grants made outside Terraform
+
+This resource manages only its own grant.
+Terraform does not read the Group's other grants, such as grants made in the UI.
+Choose what happens to them:
+
+| To                         | Use                                                                                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Revoke them                | The `honeycombio_group_grants` resource instead of this one. It owns the Group's whole list of grants.                                            |
+| Get a warning about them   | This resource and a `check` block with the `honeycombio_group_grants` data source, as the data source docs show. A warning never blocks an apply. |
+| Keep them, with no warning | This resource only.                                                                                                                               |
 
 ## Example Usage
+
+The [access control guide](../guides/access-control.md) shows a complete example with a Group, its members, restrictions, and grants.
 
 ### One Dataset
 

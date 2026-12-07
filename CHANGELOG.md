@@ -1,21 +1,36 @@
 # Next (unreleased)
 
+## Bugfixes
+
+- fix(r/derived_column, d/query_specification): allow `SAMPLE_RATE()` in calculated field expressions (#974)
+
+# 0.58.0 (December 3, 2026)
+
 ## Enhancements
 
-- feat(r/group): add honeycombio_group resource
-- feat(r/group_members): add honeycombio_group_members resource
-- feat(d/user): add honeycombio_user data source
-- feat(d/users): add honeycombio_users data source
-- feat(r/dataset, d/dataset): add `hcid`, the unique ID of the Dataset
-- feat(d/auth_metadata): add `environment.id`, the ID of the API key's Environment
-- feat(r/dataset_restriction): add honeycombio_dataset_restriction resource
-- feat(r/group_grant): add honeycombio_group_grant resource, for a Dataset or an Environment
-- feat(r/group_grants): add honeycombio_group_grants resource
-- feat(d/group): add honeycombio_group data source
+- feat(r/group): add honeycombio_group resource (#954)
+- feat(r/group_members): add honeycombio_group_members resource (#955)
+- feat(d/user): add honeycombio_user data source (#956)
+- feat(d/users): add honeycombio_users data source (#956)
+- feat(r/dataset, d/dataset): add `hcid`, the unique ID of the Dataset (#957)
+- feat(d/auth_metadata): add `environment.id`, the ID of the API key's Environment (#958)
+- feat(r/dataset_restriction): add honeycombio_dataset_restriction resource (#958)
+- feat(r/environment_restriction): add honeycombio_environment_restriction resource (#969)
+- feat(d/environment, d/environments): add `restricted` to d/environment, which is true when the Environment is restricted. Detail filters on both data sources can match `restricted` (#969)
+- feat(r/group_grant): add honeycombio_group_grant resource, for a Dataset or an Environment (#959, #965, #972)
+- feat(r/group_grants): add honeycombio_group_grants resource, for Datasets and Environments (#960, #967)
+- feat(d/group): add honeycombio_group data source (#962)
+- feat(d/group_grants): add honeycombio_group_grants data source, for Datasets and Environments (#961, #967)
+- docs: add the access control guide, a complete example with a Group, its members, Dataset and Environment restrictions, and grants (#971)
+- docs: say Groups and restrictions need an Enterprise plan (#968)
 
 ## Bugfixes
 
-- fix(r/dataset): limit `description` to 1023 bytes, the most the API stores, so a longer description fails at plan instead of at apply
+- fix(r/dataset): limit `description` to 1023 characters, the most the API stores, so a longer description fails at plan instead of at apply (#953, #970)
+
+## Housekeeping
+
+- maint(deps): bump github.com/hashicorp/terraform-plugin-sdk/v2 from 2.40.1 to 2.41.1 (#963)
 
 # 0.57.0 (November 13, 2026)
 

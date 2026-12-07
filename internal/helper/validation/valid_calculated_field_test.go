@@ -31,6 +31,9 @@ func Test_IsValidCalculatedFieldValidator(t *testing.T) {
 		"valid with infix": {
 			val: types.StringValue(`IF(!EXISTS($trace.parent_id) AND EXISTS($duration_ms), $duration_ms <= 300)`),
 		},
+		"valid sample rate": {
+			val: types.StringValue(`SAMPLE_RATE()`),
+		},
 		"mismatched input": {
 			val:         types.StringValue(`BOOL(1`),
 			expectError: true,

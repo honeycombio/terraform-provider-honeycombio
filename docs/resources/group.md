@@ -3,12 +3,16 @@
 Creates a Group in your Honeycomb Team.
 Groups control access: a Group's members get the access the Group is granted.
 
+-> This feature is available as part of the [Honeycomb Enterprise plan](https://www.honeycomb.io/pricing/).
+
 -> This resource requires the provider be configured with a Management Key with `groups:write` in the configured scopes.
 
 This resource manages only the Group's name and description.
 Deleting a Group removes its members' access to the datasets it was granted, unless another Group also grants them.
 
 ## Example Usage
+
+The [access control guide](../guides/access-control.md) shows a complete example with a Group, its members, restrictions, and grants.
 
 ```terraform
 resource "honeycombio_group" "payments" {

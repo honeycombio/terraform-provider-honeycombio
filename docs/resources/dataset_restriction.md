@@ -3,6 +3,8 @@
 Restricts a Dataset.
 Only Team owners and the members of a Group that has access to the Dataset can read a restricted Dataset.
 
+-> This feature is available as part of the [Honeycomb Enterprise plan](https://www.honeycomb.io/pricing/).
+
 -> This resource requires the provider be configured with a Management Key with `environments:write` in the configured scopes.
   To delete the restriction of a Dataset that a Group has access to, the key also needs `groups:write`.
 
@@ -10,6 +12,8 @@ The Dataset is restricted while this resource exists.
 
 * Creating this resource fails for a Dataset that is already restricted. Import the restriction instead.
 * If the restriction is removed outside Terraform, the next apply restricts the Dataset again.
+* A Dataset in a restricted Environment cannot be restricted, and the apply fails.
+  When the Environment becomes restricted, the API also clears the restriction of each Dataset in it. See `honeycombio_environment_restriction`.
 
 ~> **Warning** Deleting this resource makes the Dataset readable by every Team member again.
   It also removes the Dataset from every Group that has access to it, including access given outside Terraform.
@@ -21,6 +25,8 @@ When one apply deletes a Dataset together with its restriction, Terraform delete
 If the Dataset's delete then fails, the Dataset stays, without its restriction.
 
 ## Example Usage
+
+The [access control guide](../guides/access-control.md) shows a complete example with a Group, its members, restrictions, and grants.
 
 ### With the Environment of the provider's API key
 
