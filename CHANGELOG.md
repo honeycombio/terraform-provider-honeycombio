@@ -6,6 +6,11 @@
 
 - fix(r/derived_column, d/query_specification): allow `SAMPLE_RATE()` in calculated field expressions (#974)
 
+## Housekeeping
+
+- maint(deps): bump golang.org/x/net from 0.62.0 to 0.63.0. (#964)
+- maint(deps): bump golang.org/x/net from 0.63.0 to 0.65.0. (#977)
+
 # 0.58.0 (December 3, 2026)
 
 ## Enhancements
