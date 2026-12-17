@@ -1,5 +1,7 @@
 # Next (unreleased)
 
+# 0.58.1 (December 17, 2026)
+
 ## Bugfixes
 
 - fix(r/derived_column, d/query_specification): allow `SAMPLE_RATE()` in calculated field expressions (#974)
