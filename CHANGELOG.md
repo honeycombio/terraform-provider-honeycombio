@@ -1,6 +1,6 @@
 # Next (unreleased)
 
-# 0.58.1 (December 17, 2026)
+# 0.59.0 (December 18, 2026)
 
 ## Bugfixes
 
@@ -10,6 +10,7 @@
 
 - maint(deps): bump golang.org/x/net from 0.62.0 to 0.63.0. (#964)
 - maint(deps): bump golang.org/x/net from 0.63.0 to 0.65.0. (#977)
+- maint(deps): bump slackapi/slack-github-action from 4.0.0 to 4.1.0 (#966)
 
 # 0.58.0 (December 3, 2026)
 
