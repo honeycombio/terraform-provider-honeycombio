@@ -34,6 +34,13 @@ func Test_IsValidCalculatedFieldValidator(t *testing.T) {
 		"valid sample rate": {
 			val: types.StringValue(`SAMPLE_RATE()`),
 		},
+		"valid maybe": {
+			val: types.StringValue(`COALESCE(MAYBE("url.full"), MAYBE("http.url"))`),
+		},
+		"maybe with a column reference": {
+			val:         types.StringValue(`MAYBE($url.full)`),
+			expectError: true,
+		},
 		"mismatched input": {
 			val:         types.StringValue(`BOOL(1`),
 			expectError: true,
