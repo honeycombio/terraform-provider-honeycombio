@@ -1,5 +1,9 @@
 # Next (unreleased)
 
+## Enhancements
+
+- feat(r/derived_column, d/query_specification): allow `MAYBE()` in calculated field expressions
+
 # 0.59.0 (December 18, 2026)
 
 ## Bugfixes
