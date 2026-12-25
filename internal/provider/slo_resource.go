@@ -138,8 +138,8 @@ the column evaluation should consistently return nil, true, or false, as these a
 func (r *sloResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	dataset, id, found := strings.Cut(req.ID, "/")
 
-	// if dataset separator not found, we will assume its the bare id
-	// if thats the case, we need to reassign values since strings.Cut would return (id, "", false)
+	// if dataset separator not found, we will assume it's the bare id
+	// if that's the case, we need to reassign values since strings.Cut would return (id, "", false)
 	dsValue := types.StringNull()
 	idValue := types.StringValue(id)
 	if !found {

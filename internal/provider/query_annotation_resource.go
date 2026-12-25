@@ -105,8 +105,8 @@ func (*queryAnnotationResource) Schema(_ context.Context, _ resource.SchemaReque
 func (r *queryAnnotationResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	dataset, id, found := strings.Cut(req.ID, "/")
 
-	// if dataset separator not found, we will assume its the bare id
-	// if thats the case, we need to reassign values since strings.Cut would return (id, "", false)
+	// if dataset separator not found, we will assume it's the bare id
+	// if that's the case, we need to reassign values since strings.Cut would return (id, "", false)
 	dsValue := types.StringNull()
 	if !found {
 		id = dataset

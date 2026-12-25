@@ -37,7 +37,7 @@ const (
 
 // Config holds all configuration options for the client.
 type Config struct {
-	// Required - the API key to use when sending request to Honeycomb.
+	// Required - the API key to use when sending requests to Honeycomb.
 	APIKey string
 	// URL of the Honeycomb API, defaults to "https://api.honeycomb.io".
 	APIUrl string
@@ -79,7 +79,7 @@ type Client struct {
 	Recipients         Recipients
 }
 
-// DefaultConfig returns a Config initilized with default values.
+// DefaultConfig returns a Config initialized with default values.
 func DefaultConfig() *Config {
 	c := &Config{
 		APIKey:     os.Getenv(DefaultAPIKeyEnv),
@@ -150,7 +150,7 @@ func NewClientWithConfig(config *Config) (*Client, error) {
 	}
 
 	if config.Debug {
-		// if enabled we log all requests and responses to sterr
+		// if enabled we log all requests and responses to stderr
 		client.httpClient.Logger = log.New(os.Stderr, "", log.LstdFlags)
 		client.httpClient.ResponseLogHook = func(l retryablehttp.Logger, resp *http.Response) {
 			l.Printf("[DEBUG] Response: %s %s", resp.Request.Method, resp.Request.URL.String())
