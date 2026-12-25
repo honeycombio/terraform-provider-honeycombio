@@ -172,14 +172,14 @@ func expandRecipientFilter(f []any) *recipientFilter {
 
 }
 
-// recipientFilter's help match one or more Recipients
+// recipientFilter helps match one or more Recipients
 type recipientFilter struct {
 	Type       honeycombio.RecipientType
 	Value      *string
 	ValueRegex *regexp.Regexp
 }
 
-// IsMatch determine's if a given Recipient matches the filter
+// IsMatch determines if a given Recipient matches the filter
 func (f *recipientFilter) IsMatch(r honeycombio.Recipient) bool {
 	// nil filter fails open
 	if f == nil {

@@ -1,6 +1,6 @@
 # Data Source: honeycombio_auth_metadata
 
-The `honeycombio_auth_metadata` data source retreives information about the API key used to authenticate the provider.
+The `honeycombio_auth_metadata` data source retrieves information about the API key used to authenticate the provider.
 
 ## Example Usage
 

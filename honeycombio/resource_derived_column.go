@@ -74,8 +74,8 @@ func newDerivedColumn() *schema.Resource {
 func resourceDerivedColumnImport(ctx context.Context, d *schema.ResourceData, i any) ([]*schema.ResourceData, error) {
 	dataset, alias, found := strings.Cut(d.Id(), "/")
 
-	// if dataset separator not found, we will assume its the bare alias
-	// if thats the case, we need to reassign values since strings.Cut would return (alias "", false)
+	// if dataset separator not found, we will assume it's the bare alias
+	// if that's the case, we need to reassign values since strings.Cut would return (alias "", false)
 	if !found {
 		alias = dataset
 	} else {

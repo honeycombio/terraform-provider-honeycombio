@@ -56,7 +56,7 @@ func (d *authMetadataDataSource) Metadata(_ context.Context, req datasource.Meta
 
 func (d *authMetadataDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Retreives information about the API key used to authenticate the provider.",
+		Description: "Retrieves information about the API key used to authenticate the provider.",
 		Blocks: map[string]schema.Block{
 			"api_key_access": schema.SingleNestedBlock{
 				Description: "The authorizations granted for the API key used to authenticate the provider. See https://docs.honeycomb.io/working-with-your-data/settings/api-keys/ for more information.",

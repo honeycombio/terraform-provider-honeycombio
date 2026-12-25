@@ -131,7 +131,7 @@ func NewClientWithConfig(config *Config) (*Client, error) {
 	}
 
 	if config.Debug {
-		// if enabled we log all requests and responses to sterr
+		// if enabled we log all requests and responses to stderr
 		client.http.Logger = log.New(os.Stderr, "", log.LstdFlags)
 		client.http.ResponseLogHook = func(l retryablehttp.Logger, resp *http.Response) {
 			l.Printf("[DEBUG] Request: %s %s", resp.Request.Method, resp.Request.URL.String())
