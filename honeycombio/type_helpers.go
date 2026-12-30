@@ -144,7 +144,7 @@ func deleteRecipient(ctx context.Context, d *schema.ResourceData, meta any) diag
 	return nil
 }
 
-func expandRecipientFilter(f []any) *recipientFilter {
+func expandRecipientFilter(matchType honeycombio.RecipientType, f []any) *recipientFilter {
 	var value *string
 	var valRegexp *regexp.Regexp
 
@@ -159,13 +159,25 @@ func expandRecipientFilter(f []any) *recipientFilter {
 
 	switch name {
 	case "address":
-		return &recipientFilter{Type: honeycombio.RecipientTypeEmail, Value: value, ValueRegex: valRegexp}
+		if matchType == "" {
+			matchType = honeycombio.RecipientTypeEmail
+		}
+		return &recipientFilter{Type: matchType, Value: value, ValueRegex: valRegexp}
 	case "channel":
-		return &recipientFilter{Type: honeycombio.RecipientTypeSlack, Value: value, ValueRegex: valRegexp}
+		if matchType == "" {
+			matchType = honeycombio.RecipientTypeSlack
+		}
+		return &recipientFilter{Type: matchType, Value: value, ValueRegex: valRegexp}
 	case "integration_name":
-		return &recipientFilter{Type: honeycombio.RecipientTypePagerDuty, Value: value, ValueRegex: valRegexp}
+		if matchType == "" {
+			matchType = honeycombio.RecipientTypePagerDuty
+		}
+		return &recipientFilter{Type: matchType, Value: value, ValueRegex: valRegexp}
 	case "name", "url":
-		return &recipientFilter{Type: honeycombio.RecipientTypeWebhook, Value: value, ValueRegex: valRegexp}
+		if matchType == "" {
+			matchType = honeycombio.RecipientTypeWebhook
+		}
+		return &recipientFilter{Type: matchType, Value: value, ValueRegex: valRegexp}
 	default:
 		return nil
 	}
@@ -184,6 +196,10 @@ func (f *recipientFilter) IsMatch(r honeycombio.Recipient) bool {
 	// nil filter fails open
 	if f == nil {
 		return true
+	}
+
+	if f.Type != "" && r.Type != f.Type {
+		return false
 	}
 
 	if f.ValueRegex != nil {

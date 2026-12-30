@@ -94,7 +94,7 @@ func dataSourceHoneycombioRecipientsRead(ctx context.Context, d *schema.Resource
 		}
 	}
 	if v, ok := d.GetOk("detail_filter"); ok {
-		rcptFilter = expandRecipientFilter(v.([]any))
+		rcptFilter = expandRecipientFilter(matchType, v.([]any))
 	}
 
 	var rcptIDs []string
