@@ -148,10 +148,10 @@ func dataSourceHoneycombioRecipientRead(ctx context.Context, d *schema.ResourceD
 	rcptFilter := &recipientFilter{Type: matchType}
 	if v, ok := d.GetOk("target"); ok {
 		// deprecated argument to be removed in future
-		rcptFilter = &recipientFilter{Value: honeycombio.ToPtr(v.(string))}
+		rcptFilter = &recipientFilter{Type: matchType, Value: honeycombio.ToPtr(v.(string))}
 	}
 	if v, ok := d.GetOk("detail_filter"); ok {
-		rcptFilter = expandRecipientFilter(v.([]any))
+		rcptFilter = expandRecipientFilter(matchType, v.([]any))
 	}
 
 	var filteredRcpts []honeycombio.Recipient

@@ -129,7 +129,7 @@ func TestAccDataSourceHoneycombioRecipient_basic(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccRecipientWithFilterValue("msteams", "name", testRecipients[7].Details.WebhookName),
+				Config: testAccRecipientWithFilterValue("msteams_workflow", "name", testRecipients[7].Details.WebhookName),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("data.honeycombio_recipient.test", "name", testRecipients[7].Details.WebhookName),
 					resource.TestCheckResourceAttr("data.honeycombio_recipient.test", "url", testRecipients[7].Details.WebhookURL),
